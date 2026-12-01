@@ -4,7 +4,6 @@ import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
   const bodyRaw = await req.json();
-    console.log(bodyRaw)
   try {
     const userData = loginSchema.safeParse(bodyRaw);
     if (!userData.success) {
