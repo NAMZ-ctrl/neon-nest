@@ -20,7 +20,6 @@ export async function POST(req: NextRequest) {
     if (!data.success) {
       return NextResponse.json({ message: "error in inputs" }, { status: 500 });
     }
-    console.log(data.data);
     const emailExists = await prisma.user.findUnique({
       where: { email: data.data.email },
     });
